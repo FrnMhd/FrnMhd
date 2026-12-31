@@ -19,9 +19,20 @@ jobs:
       - run: python generate.py
         env:
           GH_TOKEN: ${{ github.token }}
-      - run: |
+      - name: Publish generated asset to output branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp assets/workspace.svg "$RUNNER_TEMP/workspace.svg"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/workspace.svg
+          if git ls-remote --exit-code --heads origin workspace-output; then
+            git fetch origin workspace-output
+            git switch --discard-changes -C workspace-output FETCH_HEAD
+          else
+            git switch --discard-changes --orphan workspace-output
+          fi
+          cp "$RUNNER_TEMP/workspace.svg" workspace.svg
+          git add workspace.svg
           git diff --cached --quiet || git commit -m 'chore: refresh living workspace'
-          git push
+          git push origin HEAD:workspace-output
