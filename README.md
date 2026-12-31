@@ -1,3 +1,5 @@
+![Living Workspace](assets/workspace.svg)
+
 # Hey, I'm Muhammad Farhan 👋
 
 **Backend-Focused Software Engineer | Full-Stack Developer | Cloud & DevOps Enthusiast**
